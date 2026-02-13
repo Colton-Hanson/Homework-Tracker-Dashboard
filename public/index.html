@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework Tracker Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Homework Tracker Dashboard</h1>
+    <div class="header-controls">
+      <select id="userFilter">
+        <option value="">All Users</option>
+      </select>
+      <button id="addUserBtn" class="btn btn-primary">+ New User</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Assignments</span>
+        <span class="kpi-value" id="kpiTotal">--</span>
+      </div>
+      <div class="kpi-card kpi-green">
+        <span class="kpi-label">Completed</span>
+        <span class="kpi-value" id="kpiCompleted">--</span>
+        <span class="kpi-sub" id="kpiRate">--% rate</span>
+      </div>
+      <div class="kpi-card kpi-yellow">
+        <span class="kpi-label">Pending</span>
+        <span class="kpi-value" id="kpiPending">--</span>
+      </div>
+      <div class="kpi-card kpi-red">
+        <span class="kpi-label">Overdue</span>
+        <span class="kpi-value" id="kpiOverdue">--</span>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <span class="kpi-label">Total Study Hours</span>
+        <span class="kpi-value" id="kpiStudyHours">--</span>
+      </div>
+      <div class="kpi-card kpi-blue">
+        <span class="kpi-label">Avg Daily Study</span>
+        <span class="kpi-value" id="kpiAvgDaily">--</span>
+        <span class="kpi-sub">minutes</span>
+      </div>
+    </section>
+
+    <!-- Charts Row 1 -->
+    <section class="chart-row">
+      <div class="chart-card">
+        <h2>Study Time by Day (Last 14 Days)</h2>
+        <canvas id="studyByDayChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Study Time by Subject</h2>
+        <canvas id="studyBySubjectChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Charts Row 2 -->
+    <section class="chart-row">
+      <div class="chart-card">
+        <h2>Homework Status Breakdown</h2>
+        <canvas id="homeworkStatusChart"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Leaderboard - Study Hours</h2>
+        <canvas id="leaderboardChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Users Table -->
+    <section class="table-section">
+      <h2>Users</h2>
+      <table id="usersTable">
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Grade</th><th>Joined</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Homework Table -->
+    <section class="table-section">
+      <h2>Homework Assignments</h2>
+      <div class="table-controls">
+        <button id="addHomeworkBtn" class="btn btn-primary">+ New Assignment</button>
+      </div>
+      <table id="homeworkTable">
+        <thead>
+          <tr><th>Title</th><th>Subject</th><th>Student</th><th>Due Date</th><th>Priority</th><th>Status</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Add User Modal -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <h2>Add New User</h2>
+      <form id="userForm">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Grade
+          <select name="grade" required>
+            <option value="9th">9th</option>
+            <option value="10th">10th</option>
+            <option value="11th">11th</option>
+            <option value="12th">12th</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Homework Modal -->
+  <div class="modal-overlay" id="homeworkModal">
+    <div class="modal">
+      <h2>Add New Assignment</h2>
+      <form id="homeworkForm">
+        <label>Student
+          <select name="user_id" id="hwUserSelect" required></select>
+        </label>
+        <label>Subject
+          <select name="subject_id" id="hwSubjectSelect" required></select>
+        </label>
+        <label>Title<input type="text" name="title" required></label>
+        <label>Description<textarea name="description" rows="2"></textarea></label>
+        <label>Due Date<input type="date" name="due_date" required></label>
+        <label>Priority
+          <select name="priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('homeworkModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Assignment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
