@@ -1,2 +1,4 @@
 node_modules/
 homework_tracker.db
+homework_tracker.db-shm
+homework_tracker.db-wal
